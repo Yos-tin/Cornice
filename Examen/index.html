@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cornice</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#0a0a0a;
+    color:white;
+    overflow-x:hidden;
+    cursor:none;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.75),
+    rgba(0,0,0,.75)),
+    url("fondo.jpg");
+
+    background-size:cover;
+    background-position:center;
+    padding:50px;
+    position:relative;
+    overflow:hidden;
+}
+
+/* TITULO */
+
+.titulo{
+    text-align:center;
+    margin-bottom:60px;
+    position:relative;
+    z-index:5;
+}
+
+.titulo h1{
+    font-size:60px;
+    color:#f3dede;
+    letter-spacing:4px;
+}
+
+.titulo p{
+    color:#e3a8a1;
+    font-size:20px;
+    margin-top:10px;
+}
+
+/* PRODUCTOS */
+
+.contenedor{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    position:relative;
+    z-index:5;
+}
+
+.card{
+    position:relative;
+    height:320px;
+    border-radius:30px;
+    overflow:hidden;
+    background:#454061;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 35px
+    rgba(227,168,161,.5);
+}
+
+/* EFECTO LUNAR */
+
+.card::before{
+    content:"";
+    position:absolute;
+    width:0;
+    height:0;
+    background:#9a4c60;
+    border-radius:50%;
+    transition:.8s ease;
+}
+
+.card:hover::before{
+    width:500px;
+    height:500px;
+}
+
+.contenido{
+    position:relative;
+    z-index:2;
+    padding:20px;
+}
+
+.contenido h2{
+    color:#f3dede;
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.contenido p{
+    color:#e3a8a1;
+    margin-bottom:20px;
+}
+
+.btn{
+    background:#e3a8a1;
+    color:black;
+    padding:12px 25px;
+    border-radius:30px;
+    display:inline-block;
+    font-weight:bold;
+}
+
+/* REDES */
+
+.redes{
+    margin-top:70px;
+    text-align:center;
+    position:relative;
+    z-index:5;
+}
+
+.redes h3{
+    font-size:30px;
+    margin-bottom:25px;
+    color:#f3dede;
+}
+
+.sociales{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.sociales a{
+    text-decoration:none;
+    background:#9a4c60;
+    color:white;
+    padding:14px 30px;
+    border-radius:40px;
+    transition:.3s;
+}
+
+.sociales a:hover{
+    background:#e3a8a1;
+    color:black;
+}
+
+/* MODALES */
+
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.85);
+    z-index:999;
+}
+
+.modal-content{
+    width:90%;
+    max-width:500px;
+    background:#171717;
+    border:2px solid #9a4c60;
+    border-radius:30px;
+    padding:40px;
+    text-align:center;
+    animation:zoom .4s ease;
+}
+
+@keyframes zoom{
+    from{
+        transform:scale(.5);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.modal-content h2{
+    color:#f3dede;
+    margin-bottom:15px;
+}
+
+.modal-content p{
+    color:#e3a8a1;
+    line-height:1.7;
+}
+
+.cerrar{
+    float:right;
+    font-size:35px;
+    cursor:pointer;
+}
+
+/* CURSOR MEDIA LUNA */
+
+.cursor-luna{
+    position:fixed;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    background:#f3dede;
+    pointer-events:none;
+    z-index:99999;
+    transform:translate(-50%,-50%);
+    transition:transform .08s linear;
+}
+
+.cursor-luna::before{
+    content:"";
+    position:absolute;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:#0a0a0a;
+    top:3px;
+    left:9px;
+}
+
+/* MEDIAS LUNAS FLOTANTES */
+
+.media-luna{
+    position:fixed;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:1;
+    opacity:.8;
+    animation:lunaFlotante 4s ease forwards;
+}
+
+.media-luna::before{
+    content:"";
+    position:absolute;
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background:#0a0a0a;
+    left:7px;
+    top:2px;
+}
+
+@keyframes lunaFlotante{
+
+    0%{
+        opacity:0;
+        transform:
+        translateY(30px)
+        scale(.5);
+    }
+
+    20%{
+        opacity:.8;
+    }
+
+    100%{
+        opacity:0;
+        transform:
+        translateY(-90px)
+        scale(1.4);
+    }
+}
+
+a:link {
+    color: #000000;
+    text-decoration: none;
+}
+a:visited {
+    text-decoration: none;
+    color: #000000;
+}
+a:hover {
+    text-decoration: none;
+    color: #000000;
+}
+a:active {
+    text-decoration: none;
+    color: #040404;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Cursor lunar -->
+<div class="cursor-luna"></div>
+
+<section class="hero">
+
+<div class="titulo">
+    <h1>CORNICE</h1>
+    <p>Pequeños detalles, gran estilo</p>
+</div>
+
+<div class="contenedor">
+
+<div class="card"
+onclick="abrirModal('producto1')">
+
+<div class="contenido">
+<h2>Phone Straps</h2>
+<p></p>
+<div class="btn"><a href="p1.html" target="_self"><span style="">Ver producto</span></a></div>
+</div>
+
+</div>
+
+<div class="card"
+onclick="abrirModal('producto2')">
+
+<div class="contenido">
+<h2>Pulseras</h2>
+<p></p>
+<div class="btn"><a href="p2.html" target="_self">Ver producto</a></div>
+</div>
+
+</div>
+
+<div class="card"
+onclick="abrirModal('producto3')">
+
+<div class="contenido">
+<h2>Collares</h2>
+<p></p>
+<div class="btn"><a href="p3.html" target="_self">Ver producto</a></div>
+</div>
+
+</div>
+
+<div class="card"
+onclick="abrirModal('producto4')">
+
+<div class="contenido">
+<h2>Llaveros</h2>
+<p></p>
+<div class="btn"><a href="p4.html" target="_self">Ver producto</a></div>
+</div>
+
+</div>
+
+</div>
+
+<!-- REDES -->
+
+<div class="redes">
+
+<h3>Contáctanos</h3>
+
+<div class="sociales">
+<a href="https://www.instagram.com/its._.cornice?igsh=MTRidGRvY25vNHp4bA==" target="_blank">Instagram</a>
+<a href="https://www.facebook.com/share/1NiNriwuvX/" target="_blank">Facebook</a>
+<a href="https://www.tiktok.com/@its_cornice?_r=1&_t=ZS-96f814g8iHa" target="_blank">TikTok</a>
+</div>
+
+</div>
+
+</section>
+
+<!-- MODALES -->
+
+<div class="modal" id="producto1">
+<div class="modal-content">
+<span class="cerrar"
+onclick="cerrarModal('producto1')">
+&times;
+</span>
+
+<h2>Producto 1</h2>
+
+<p>
+Descripción completa del producto.
+</p>
+</div>
+</div>
+
+<div class="modal" id="producto2">
+<div class="modal-content">
+<span class="cerrar"
+onclick="cerrarModal('producto2')">
+&times;
+</span>
+
+<h2>Producto 2</h2>
+
+<p>
+Información del producto.
+</p>
+</div>
+</div>
+
+<div class="modal" id="producto3">
+<div class="modal-content">
+<span class="cerrar"
+onclick="cerrarModal('producto3')">
+&times;
+</span>
+
+<h2>Producto 3</h2>
+
+<p>
+Detalles del producto.
+</p>
+</div>
+</div>
+
+<div class="modal" id="producto4">
+<div class="modal-content">
+<span class="cerrar"
+onclick="cerrarModal('producto4')">
+&times;
+</span>
+
+<h2>Producto 4</h2>
+
+<p>
+Colección especial Moon Beauty.
+</p>
+</div>
+</div>
+
+<script>
+
+/* CURSOR LUNA */
+
+const cursor=
+document.querySelector(
+".cursor-luna"
+);
+
+document.addEventListener(
+"mousemove",
+(e)=>{
+
+cursor.style.left=
+e.clientX+"px";
+
+cursor.style.top=
+e.clientY+"px";
+
+});
+
+/* aumentar cursor */
+
+document.querySelectorAll(
+".card,.btn,.sociales a"
+).forEach(item=>{
+
+item.addEventListener(
+"mouseenter",
+()=>{
+
+cursor.style.transform=
+"translate(-50%,-50%) scale(1.4)";
+});
+
+item.addEventListener(
+"mouseleave",
+()=>{
+
+cursor.style.transform=
+"translate(-50%,-50%) scale(1)";
+});
+
+});
+
+/* MODALES */
+
+function abrirModal(id){
+document.getElementById(id)
+.style.display="flex";
+}
+
+function cerrarModal(id){
+document.getElementById(id)
+.style.display="none";
+}
+
+window.onclick=function(e){
+
+const modales=
+document.querySelectorAll(
+".modal"
+);
+
+modales.forEach(modal=>{
+
+if(e.target===modal){
+modal.style.display="none";
+}
+
+});
+
+}
+
+/* MEDIAS LUNAS */
+
+function crearLuna(){
+
+const colores=[
+"#f3dede",
+"#e3a8a1",
+"#9a4c60",
+"#454061"
+];
+
+const luna=
+document.createElement("div");
+
+luna.classList.add(
+"media-luna"
+);
+
+luna.style.left=
+Math.random()*
+window.innerWidth+"px";
+
+luna.style.top=
+Math.random()*
+window.innerHeight+"px";
+
+luna.style.background=
+colores[Math.floor(
+Math.random()*
+colores.length
+)];
+
+document.body
+.appendChild(luna);
+
+setTimeout(()=>{
+luna.remove();
+},4000);
+
+}
+
+/* generar lunas */
+
+setInterval(crearLuna,500);
+
+</script>
+
+</body>
+</html>
